@@ -1,6 +1,7 @@
-import { useNavigate, useParams } from "react-router";
+import { useNavigate, useParams } from "react-router-dom";
 import { products, restaurantsByProduct } from "../data/mockData";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
+import { MobileContainer } from "../components/layouts/MobileContainer";
 import { Star, MapPin, Truck, Leaf, Flower2 } from "lucide-react";
 
 export function RestaurantList() {
@@ -12,30 +13,32 @@ export function RestaurantList() {
 
   if (!product) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-green-50 via-emerald-50 to-lime-50 flex items-center justify-center px-4">
-        <div className="text-center">
-          <h2 className="text-xl mb-4 text-green-800">Produit introuvable</h2>
-          <button
-            onClick={() => navigate("/")}
-            className="px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors active:scale-95"
-          >
-            Retour à l'accueil
-          </button>
+      <MobileContainer>
+        <div className="flex items-center justify-center min-h-screen">
+          <div className="text-center">
+            <h2 className="text-xl mb-4 text-green-800">Produit introuvable</h2>
+            <button
+              onClick={() => navigate("/")}
+              className="px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors active:scale-95"
+            >
+              Retour à l'accueil
+            </button>
+          </div>
         </div>
-      </div>
+      </MobileContainer>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 via-emerald-50 to-lime-50 relative overflow-hidden">
-      {/* Décorations nature */}
-      <div className="absolute inset-0 opacity-10">
-        <div className="absolute top-20 right-10 text-7xl">🌸</div>
-        <div className="absolute bottom-32 left-8 text-6xl">🐄</div>
-        <div className="absolute top-1/3 left-10 text-5xl">🌼</div>
-      </div>
-
-      <div className="px-4 py-6">
+    <MobileContainer
+      decorations={
+        <>
+          <div className="absolute top-20 right-10 text-7xl">🌸</div>
+          <div className="absolute bottom-32 left-8 text-6xl">🐄</div>
+          <div className="absolute top-1/3 left-10 text-5xl">🌼</div>
+        </>
+      }
+    >
         <button
           onClick={() => navigate("/")}
           className="mb-4 text-green-700 hover:text-green-900 transition-colors active:scale-95 flex items-center gap-1"
@@ -136,7 +139,6 @@ export function RestaurantList() {
             🐝 Chaque kilomètre parcouru permet de sauver 0,0001 abeilles 🐝
           </p>
         </div>
-      </div>
-    </div>
+    </MobileContainer>
   );
 }

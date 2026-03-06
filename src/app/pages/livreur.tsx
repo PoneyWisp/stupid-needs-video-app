@@ -1,7 +1,6 @@
 // ==========================
 // 🎬 RÉGLAGES TOURNAGE
 // ==========================
-// Ici tu modifies UNIQUEMENT les chiffres.
 // Tout le reste du code utilise ces constantes.
 
 const DELAI_NOTIFICATION = 2000; // temps avant affichage nouvelle livraison (ms)
@@ -28,7 +27,7 @@ export function Livreur() {
   // ==========================
   // 🎛 ÉTATS DYNAMIQUES
   // ==========================
-  // Ces variables contrôlent ce qui apparaît à l’écran
+  // Variables qui contrôlent ce qui apparaît à l’écran
 
   const [showNotif, setShowNotif] = useState(false); // affiche la nouvelle commande
   const [zoomOut, setZoomOut] = useState(false);     // déclenche le zoom de la carte
@@ -38,7 +37,7 @@ export function Livreur() {
   // ==========================
   // ⏱ TIMELINE AUTOMATIQUE
   // ==========================
-  // Ce bloc se déclenche UNE SEULE FOIS quand la page charge
+  // Bloc se déclenche UNE SEULE FOIS quand la page charge
 
   useEffect(() => {
 
@@ -90,7 +89,7 @@ export function Livreur() {
 
 
       {/* ==========================
-          📢 NOUVELLE LIVRAISON
+          NOUVELLE LIVRAISON
           ========================== */}
       {showNotif && (
         <div style={{ border: "1px solid black", padding: 10, marginTop: 20 }}>
@@ -104,7 +103,7 @@ export function Livreur() {
 
 
       {/* ==========================
-          ❌ MESSAGE ERREUR
+          MESSAGE ERREUR
           ========================== */}
       {showError && (
         <div style={{ border: "1px solid red", padding: 10, marginTop: 10 }}>
@@ -115,7 +114,7 @@ export function Livreur() {
 
 
       {/* ==========================
-          🗺 CARTE + ANIMATION ZOOM
+          CARTE + ANIMATION ZOOM
           ========================== */}
       <div
         style={{
@@ -139,9 +138,9 @@ export function Livreur() {
         />
 
 
-        {/* ==========================
-            🏷 LÉGENDE CARTE
-            ========================== */}
+        {/* ==============
+            LÉGENDE CARTE
+            ============== */}
         <div
           style={{
             position: "absolute",

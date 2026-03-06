@@ -1,6 +1,7 @@
-import { useNavigate } from "react-router";
+import { useNavigate } from "react-router-dom";
 import { products } from "../data/mockData";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
+import { MobileContainer } from "../components/layouts/MobileContainer";
 import { Leaf, Sprout, TreeDeciduous } from "lucide-react";
 import { useRef, useState } from "react";
 
@@ -35,18 +36,18 @@ export function ProductSelection() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 via-emerald-50 to-lime-50 relative overflow-hidden">
-      {/* Fond décoratif nature absurde */}
-      <div className="absolute inset-0 opacity-10">
-        <div className="absolute top-10 left-5 text-8xl">🌻</div>
-        <div className="absolute top-32 right-8 text-6xl">🐄</div>
-        <div className="absolute bottom-20 left-12 text-7xl">🌳</div>
-        <div className="absolute top-1/2 right-20 text-5xl">🌿</div>
-        <div className="absolute bottom-40 right-1/4 text-6xl">🦋</div>
-        <div className="absolute top-20 left-1/3 text-5xl">🌾</div>
-      </div>
-
-      <div className="px-4 py-6">
+    <MobileContainer
+      decorations={
+        <>
+          <div className="absolute top-10 left-5 text-8xl">🌻</div>
+          <div className="absolute top-32 right-8 text-6xl">🐄</div>
+          <div className="absolute bottom-20 left-12 text-7xl">🌳</div>
+          <div className="absolute top-1/2 right-20 text-5xl">🌿</div>
+          <div className="absolute bottom-40 right-1/4 text-6xl">🦋</div>
+          <div className="absolute top-20 left-1/3 text-5xl">🌾</div>
+        </>
+      }
+    >
         {/* En-tête éco-absurde */}
         <div className="text-center mb-6">
           <div className="flex items-center justify-center gap-2 mb-3">
@@ -116,7 +117,6 @@ export function ProductSelection() {
             </p>
           </div>
         </div>
-      </div>
-    </div>
+    </MobileContainer>
   );
 }
